@@ -8,7 +8,7 @@ html { scroll-padding-top:78px }
   --muted:#44566b;
   --line:#d9dfe4;
   --accent:#175999;
-  --measure:1260px;
+  --measure:840px;
   --display:"AWARE Serif","Times New Roman",serif;
   --weight:600;
   --radius:8px;
@@ -114,20 +114,23 @@ html { scroll-padding-top:78px }
 .maneuvers {display:flex;justify-content:center;margin:14px 0 0}
 .maneuvers button {font-size:18px;font-weight:600;color:var(--muted);margin:0 14px;padding:7px 3px;border-bottom:2px solid transparent}
 .maneuvers button:hover,.maneuvers [aria-pressed="true"] {color:var(--accent);border-color:var(--accent)}
-.teaser figcaption {max-width:var(--measure);margin:15px auto 0;text-align:center;font-family:var(--display);font-size:22px;line-height:1.54;text-wrap:balance}
+.prose,figcaption,.citation p,.teaser,.archive,#pipeline,#experiments>.sheet,.twins {
+  max-width:var(--measure);
+  margin-left:auto;margin-right:auto;
+}
+.teaser figcaption {margin-top:15px;text-align:center;font-family:var(--display);font-size:22px;line-height:1.54;text-wrap:balance}
 .teaser figcaption small {display:block;margin-top:7px;font:16px/1.6 DM,Arial,sans-serif}
 .teaser figcaption strong {margin:0}
 .chapter {border-top:1px solid var(--line);padding:52px 0 56px}
 .chapter h2 {font-size:48px;line-height:1.15;letter-spacing:-.02em;text-align:center;margin:0 auto 23px}
-.prose {margin:0 auto;max-width:var(--measure)}
 .prose p {font:25px/1.58 var(--display);max-width:none;color:#263c53;text-wrap:pretty}
-#pipeline {margin:32px auto 0;width:92%;max-width:1180px}
+#pipeline {margin-top:32px}
 .sheet .figure-link {padding:13px;overflow:hidden}
-.sheet figcaption {font:21px/1.5 var(--display)}
+.sheet figcaption {font:21px/1.5 var(--display);text-wrap:balance}
 #experiments>.sheet {margin-top:30px}
 #experiments .twins {margin-top:32px}
 .twins .sheet {width:48.6%}
-.twins .figure-link {height:26vw;height:clamp(190px,26vw,465px)}
+.twins .figure-link {height:24vw;max-height:240px}
 .twins .figure-link img {max-height:100%;object-fit:contain}
 .outcomes {max-width:1460px;display:flex;justify-content:space-between;margin:30px auto 0}
 .chart,.hardware {padding:28px 30px;background:var(--wash);border-radius:var(--radius)}
@@ -164,16 +167,15 @@ html { scroll-padding-top:78px }
 .robot-section {padding-top:8px}
 .robot-section h4 {font-size:25px;letter-spacing:-.035em;margin:0 0 15px;font-weight:600}
 .columns-2 .clip {width:48%}
-.columns-4 .clip {width:23%}
 .shot img {object-fit:cover}
 .clip-name {font-size:21px;margin-top:10px}
 .clip {margin-bottom:24px}
 .archive {padding-bottom:30px;counter-reset:videosection}
-.citation {max-width:1460px}
+.cite-head,.citation pre {max-width:1140px;margin-left:auto;margin-right:auto}
 .cite-head {position:relative;justify-content:center}
 .cite-head h2 {margin:0}
 #copy-citation {position:absolute;right:0;width:161px;min-height:44px;padding:0 15px;font-size:16px}
-.citation p {text-align:center;margin:18px auto 24px;max-width:none;font-size:18px}
+.citation p {text-align:center;margin:18px auto 24px;font-size:18px;text-wrap:balance}
 .citation pre {font-size:16px;line-height:1.75}
 .foot {height:auto;padding:30px 0;font-size:16px}
 .foot .brand {width:116px}
@@ -192,7 +194,6 @@ html { scroll-padding-top:78px }
 @media(min-width:1760px) {
  .publication h1 {font-size:81px}
  .acceptance {font-size:30px}
- .twins .figure-link {height:465px}
 }
 @media(max-width:1200px) {
  .nav nav a {padding:11px 10px}
@@ -215,11 +216,13 @@ html { scroll-padding-top:78px }
  .institutions span {margin:0 4px}
  .chart,.hardware {padding:22px}
  .clip-name {font-size:18px}
- .columns-4 .clip {width:48%}
  .logos img:first-child {width:27%}
  .logos img:nth-child(2) {width:12%}
  .logos img:nth-child(3) {width:21%}
  .logos img:nth-child(4) {width:29%}
+}
+@media(max-width:1000px) {
+ .publication {--measure:84vw}
 }
 @media(max-width:850px) {
  .publication .nav {height:58px}
@@ -232,7 +235,6 @@ html { scroll-padding-top:78px }
  .resources {margin-top:30px}
  .byline {max-width:590px;margin:auto;font-size:23px}
  .institutions {max-width:740px;line-height:1.74;font-size:16px}
- #pipeline {width:100%}
  .teaser {margin-bottom:38px}
  .chapter {padding:38px 0 44px}
  .chapter h2 {font-size:39px}
@@ -249,6 +251,7 @@ html { scroll-padding-top:78px }
  .video-section h3 {font-size:33px}
 }
 @media(max-width:650px) {
+ .publication {--measure:89vw}
  .wrap {width:93%}
  .venue-edition {padding-right:8px;margin-right:8px}
  .ral-mark {font-size:21px}
@@ -288,7 +291,7 @@ html { scroll-padding-top:78px }
  .maneuvers button {font-size:16px;margin:0 7px}
  .scene-tag {font-size:13px}
  .twins .sheet {width:100%}
- .twins .figure-link {height:auto}
+ .twins .figure-link {height:auto;max-height:none}
  .sheet figcaption {font-size:18px}
  .chart,.hardware {padding:19px 16px}
  .chart h3,.hardware h3 {font-size:27px}
