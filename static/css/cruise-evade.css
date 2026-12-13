@@ -1,0 +1,68 @@
+/* Original Cruise-Evade Switch framing, shared by the gallery and player. */
+.cruise-evade-video-grid .video-shell,
+.video-player,
+.pane-image {
+  overflow: hidden;
+}
+
+.cruise-evade-video-grid .video-shell video,
+.cruise-player video,
+.pane-image video[src*="/cruise-evade/"],
+.clip[href*="/cruise-evade/"] .shot img {
+  transform: scale(1.95);
+  transform-origin: center center;
+}
+
+.video-player {
+  position: relative;
+  background: #000;
+}
+
+.viewer-screen .video-player {
+  max-width: 128vh;
+  max-width: 128dvh;
+  margin: auto;
+}
+
+.video-player video { cursor: pointer }
+.video-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 12px 4px 2px;
+  background: linear-gradient(transparent, rgba(0,0,0,.68));
+  color: #fff;
+}
+.video-controls button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+.video-controls svg { vertical-align: middle; width: 18px; height: 18px }
+.video-controls input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  margin: 0 6px;
+  accent-color: #fff;
+  cursor: pointer;
+}
+.video-player:fullscreen { max-width: none; padding: 0 }
+.video-player:fullscreen video { width: 100%; height: 100%; max-height: none; object-fit: contain }
+.cruise-player:fullscreen video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  max-width: 177.7778vh;
+  height: 56.25vw;
+  max-height: 100vh;
+  transform: translate(-50%, -50%) scale(1.95);
+}

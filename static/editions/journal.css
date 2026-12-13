@@ -1,0 +1,58 @@
+@font-face{font-family:Source;src:url(fonts/source-serif-4-500-normal.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:Source;src:url(fonts/source-serif-4-500-italic.woff) format("woff");font-weight:500;font-style:italic;font-display:swap}
+.journal {
+  --paper:#fcfbf7; --ink:#142944; --muted:#506279; --accent:#1b589b; --line:#dbdeda;
+  --wash:#ebf1f5; --radius:6px; --display:Source,Georgia,serif; --weight:500;
+}
+.journal h1,.journal h2 {letter-spacing:-.047em}
+.journal .label i {background:#c73f2b}
+.journal .nav {border-bottom:1px solid var(--line)}
+.journal .paper {background:transparent; border-color:var(--ink); color:var(--ink)}
+.journal .paper:hover {background:var(--ink);color:white}
+.journal-lead {display:flex; align-items:center; justify-content:space-between; padding:65px 0 58px}
+.lead-text {width:48%}
+.lead-text h1 {font-size:3.85vw; font-size:clamp(36px,3.85vw,57px); margin:21px 0}
+.lead-text em {color:var(--accent)}
+.lead-text p {font-size:18px; max-width:410px; line-height:1.48}
+.lead-figure {width:48%}
+.cover-media {position:relative; overflow:hidden; padding-top:78%; background:#98afc2; border-radius:6px}
+.cover-media video {position:absolute; top:0; left:-20%; max-width:none; width:140%; height:100%; object-fit:cover}
+.cover-media:after {content:"";position:absolute;bottom:0;left:0;width:100%;height:28%;background:linear-gradient(0deg,#0d203c9e,transparent);pointer-events:none}
+.cover-media .transport {position:absolute;bottom:16px;left:4%;width:92%;z-index:1}
+.inset-tag {position:absolute;left:20px;top:20px;color:white;background:#182943bf;border-radius:3px;font-weight:400;font-size:10px;padding:6px 11px}
+.plates {padding-top:15px}
+.plates .mono {font-size:12px;color:var(--accent);padding-right:16px;margin-right:16px;border-right:1px solid var(--line)}
+.plates strong {font:italic 500 20px Source,Georgia,serif;letter-spacing:-.02em;margin-right:auto}
+.plates .round {margin-left:8px}
+.journal .sheet img {border-radius:3px}
+.journal .mark {color:var(--ink)}
+.journal .mark circle {fill:#c73f2b}
+.journal .credits {background:linear-gradient(#fcfbf7,#fff 60%,#fcfbf7)}
+@media(min-width:1490px){.lead-text h1{font-size:57px}}
+@media(max-width:1050px){
+ .lead-text h1{font-size:4.05vw}
+ .journal-lead{padding:44px 0}
+ .lead-text p{font-size:16px}
+ .lead-text .actions{margin-top:19px}
+ .lead-text .actions .btn{padding:0 14px;margin-right:16px}
+}
+@media(max-width:840px){
+ .journal-lead{display:block;padding:36px 0 28px}
+ .lead-text,.lead-figure{width:100%}
+ .lead-text h1{font-size:6.3vw;margin:16px 0}
+ .lead-text p{max-width:none}
+ .lead-figure{margin-top:28px}
+ .cover-media{padding-top:58%}
+ .cover-media video{width:105%;left:-2.5%}
+}
+@media(max-width:540px){
+ .lead-text h1{font-size:8.8vw;line-height:1.08}
+ .lead-text .text-link,.lead-text .btn{font-size:13px}
+ .cover-media{padding-top:70%}
+ .cover-media video{width:125%; left:-12.5%}
+ .plates .mono{font-size:11px;margin-right:9px;padding-right:9px}
+ .plates strong{font-size:17px}
+ .plates .round{width:34px;height:34px;margin-left:6px}
+ .inset-tag{left:13px;top:13px}
+ .cover-media .transport{bottom:9px}
+}

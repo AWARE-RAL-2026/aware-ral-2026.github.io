@@ -1,1052 +1,355 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AWARE: Adaptive Wheeled-Legged Avoidance and Reflexive Evasion for high-dynamic obstacle avoidance in wheeled-legged robots.">
-  <meta name="keywords" content="AWARE, wheeled-legged robot, reflexive evasion, reinforcement learning, robot agility, obstacle avoidance">
-  <meta name="theme-color" content="#1f5fbf">
-
-  <title>AWARE | Unleashing the Agility of Wheeled-Legged Robots</title>
-
-  <!-- Keep these paths unchanged: they point to the CSS files already in your repository. -->
-  <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-  <link rel="stylesheet" href="static/css/index.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --page-blue: #1f5fbf;
-      --page-blue-dark: #17478f;
-      --page-ink: #172033;
-      --page-muted: #5f6b7a;
-      --page-border: #e3e8ef;
-      --page-soft: #f5f8fc;
-      --page-card: #ffffff;
-      --page-shadow: 0 12px 32px rgba(18, 40, 75, 0.10);
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background: #ffffff;
-    }
-
-    body {
-      margin: 0;
-      color: var(--page-ink);
-      background: #ffffff;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.65;
-    }
-
-    a {
-      color: var(--page-blue);
-    }
-
-    .hero.project-hero {
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 12% 18%, rgba(31, 95, 191, 0.14), transparent 35%),
-        radial-gradient(circle at 88% 12%, rgba(60, 172, 196, 0.12), transparent 34%),
-        linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
-      border-bottom: 1px solid var(--page-border);
-    }
-
-    .project-hero .hero-body {
-      padding: 4.7rem 1.5rem 4rem;
-    }
-
-    .hero-inner {
-      max-width: 1440px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .project-acronym {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 120px;
-      margin-bottom: 1.1rem;
-      padding: 0.42rem 1.1rem;
-      color: #ffffff;
-      background: linear-gradient(135deg, var(--page-blue), #3c8dd8);
-      border-radius: 999px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      box-shadow: 0 8px 22px rgba(31, 95, 191, 0.22);
-    }
-
-    .publication-title {
-      max-width: 1380px;
-      margin: 0 auto 1.25rem !important;
-      color: var(--page-ink);
-      font-size: clamp(2rem, 3.5vw, 3.1rem) !important;
-      font-weight: 800 !important;
-      line-height: 1.1 !important;
-      letter-spacing: -0.035em;
-    }
-
-    .publication-subtitle {
-      max-width: 940px;
-      margin: 0 auto 1.6rem;
-      color: var(--page-muted);
-      font-size: clamp(1rem, 2.1vw, 1.25rem);
-      line-height: 1.55;
-    }
-
-    .publication-authors {
-      margin-top: 0.55rem;
-      font-size: 1.06rem;
-    }
-
-    .author-placeholder,
-    .affiliation-placeholder {
-      color: #3a4656;
-      font-weight: 600;
-    }
-
-    .affiliation-placeholder {
-      display: block;
-      margin-top: 0.38rem;
-      color: var(--page-muted);
-      font-size: 0.98rem;
-      font-weight: 500;
-    }
-
-    .link-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.75rem;
-      margin-top: 1.9rem;
-    }
-
-    .project-link.button {
-      height: 2.8rem;
-      padding: 0 1.18rem;
-      border: 1px solid #d6e1ef;
-      border-radius: 999px;
-      color: #26374f;
-      background: rgba(255, 255, 255, 0.92);
-      font-weight: 700;
-      box-shadow: 0 6px 18px rgba(18, 40, 75, 0.08);
-      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
-    }
-
-    .project-link.button:hover {
-      transform: translateY(-2px);
-      border-color: #8eb3df;
-      box-shadow: 0 10px 24px rgba(18, 40, 75, 0.13);
-    }
-
-    .project-link .icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 1.2rem;
-      margin-right: 0.35rem;
-    }
-
-    .project-link .icon svg {
-      width: 1.05rem;
-      height: 1.05rem;
-      fill: none;
-      stroke: currentColor;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-width: 2;
-    }
-
-    .project-link .icon-paper {
-      color: #2f6fbe;
-    }
-
-    .project-link .icon-pipeline {
-      color: #2a9d8f;
-    }
-
-    .project-link .icon-pdf {
-      color: #d1495b;
-    }
-
-    .project-link .icon-simulation {
-      color: #e09f3e;
-    }
-
-    .project-link .icon-robot {
-      color: #7b61a8;
-    }
-
-    .page-section {
-      padding: 4.2rem 1.5rem;
-    }
-
-    .page-section.is-soft {
-      background: var(--page-soft);
-      border-top: 1px solid #edf1f6;
-      border-bottom: 1px solid #edf1f6;
-    }
-
-    .content-container {
-      width: min(100%, 1040px);
-      margin: 0 auto;
-    }
-
-    .wide-container {
-      width: min(100%, 1420px);
-      margin: 0 auto;
-    }
-
-    .section-kicker {
-      margin-bottom: 0.55rem;
-      color: var(--page-blue);
-      font-size: 0.83rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-align: center;
-      text-transform: uppercase;
-    }
-
-    .section-title {
-      margin-bottom: 1.2rem !important;
-      color: var(--page-ink);
-      font-size: clamp(1.8rem, 3vw, 2.55rem) !important;
-      font-weight: 800 !important;
-      letter-spacing: -0.025em;
-      text-align: center;
-    }
-
-    .section-lead {
-      max-width: 820px;
-      margin: -0.35rem auto 2.15rem;
-      color: var(--page-muted);
-      font-size: 1rem;
-      text-align: center;
-    }
-
-    .abstract-box {
-      padding: clamp(1.35rem, 3vw, 2.1rem);
-      background: var(--page-card);
-      border: 1px solid var(--page-border);
-      border-radius: 20px;
-      box-shadow: var(--page-shadow);
-    }
-
-    .abstract-box p {
-      margin: 0;
-      color: #2f3a49;
-      font-size: 1.08rem;
-      line-height: 1.86;
-      text-align: justify;
-    }
-
-    .pdf-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.5rem;
-      align-items: stretch;
-    }
-
-    .pdf-grid.is-single {
-      grid-template-columns: minmax(0, 1fr);
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    .pdf-card {
-      overflow: hidden;
-      background: var(--page-card);
-      border: 1px solid var(--page-border);
-      border-radius: 18px;
-      box-shadow: var(--page-shadow);
-    }
-
-    .pdf-card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1rem 1.1rem;
-      border-bottom: 1px solid var(--page-border);
-    }
-
-    .pdf-card-title {
-      margin: 0;
-      color: #26374f;
-      font-size: 1rem;
-      font-weight: 800;
-    }
-
-    .pdf-open-link {
-      flex: none;
-      padding: 0.42rem 0.78rem;
-      color: #ffffff;
-      background: var(--page-blue);
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    .pdf-open-link:hover {
-      color: #ffffff;
-      background: var(--page-blue-dark);
-    }
-
-    .pdf-frame {
-      display: block;
-      width: 100%;
-      height: 560px;
-      border: 0;
-      background: #eef2f7;
-    }
-
-    /* Clean PDF previews rendered with PDF.js: no browser PDF toolbar or editor UI. */
-    .clean-pdf-card {
-      width: 100%;
-      overflow: hidden;
-      padding: 1rem;
-      background: var(--page-card);
-      border: 1px solid var(--page-border);
-      border-radius: 18px;
-      box-shadow: var(--page-shadow);
-    }
-
-    .clean-pdf-title {
-      margin: 0 0 0.85rem;
-      color: #26374f;
-      font-size: 1.05rem;
-      font-weight: 800;
-      text-align: center;
-    }
-
-    .pdf-canvas-stack {
-      display: grid;
-      gap: 1rem;
-      width: 100%;
-      min-height: 120px;
-      align-items: start;
-      justify-items: center;
-      overflow: hidden;
-      background: #ffffff;
-      border-radius: 12px;
-    }
-
-    .pdf-page-canvas {
-      display: block;
-      max-width: 100%;
-      height: auto;
-      background: #ffffff;
-      border-radius: 10px;
-    }
-
-    .pdf-loading,
-    .pdf-error {
-      width: 100%;
-      padding: 2rem 1rem;
-      color: var(--page-muted);
-      background: #f8fafc;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      text-align: center;
-    }
-
-    .pdf-error {
-      color: #9b2c2c;
-      background: #fff7f7;
-    }
-
-    .subsection-heading {
-      margin: 0 auto 0.65rem;
-      color: var(--page-ink);
-      font-size: clamp(1.4rem, 2.4vw, 1.9rem);
-      font-weight: 800;
-      letter-spacing: -0.018em;
-      text-align: center;
-    }
-
-    .subsection-description {
-      max-width: 760px;
-      margin: 0 auto 1.65rem;
-      color: var(--page-muted);
-      text-align: center;
-    }
-
-    .demo-group + .demo-group {
-      margin-top: 4.3rem;
-      padding-top: 4.1rem;
-      border-top: 1px solid var(--page-border);
-    }
-
-    .video-grid {
-      --columns: 3;
-      --gap: 1.05rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: var(--gap);
-      width: 100%;
-      margin: 0 auto;
-    }
-
-    .video-grid.grid-2 {
-      --columns: 2;
-      max-width: 1040px;
-    }
-
-    .video-grid.grid-3 {
-      --columns: 3;
-      max-width: 1240px;
-    }
-
-    .video-grid.grid-5 {
-      --columns: 5;
-      max-width: 1420px;
-    }
-
-    .simulation-video-container {
-      width: min(100%, 2790px);
-    }
-
-    .video-grid.cruise-evade-video-grid {
-      --columns: 3;
-      --gap: 1.3rem;
-      max-width: 2790px;
-    }
-
-    .cruise-evade-video-grid .video-shell video {
-      transform: scale(1.95);
-      transform-origin: center center;
-    }
-
-    .video-card {
-      flex: 0 1 calc((100% - (var(--columns) - 1) * var(--gap)) / var(--columns));
-      min-width: 0;
-      overflow: hidden;
-      background: var(--page-card);
-      border: 1px solid var(--page-border);
-      border-radius: 15px;
-      box-shadow: 0 9px 24px rgba(18, 40, 75, 0.10);
-      transition: transform 180ms ease, box-shadow 180ms ease;
-    }
-
-    .video-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 15px 34px rgba(18, 40, 75, 0.15);
-    }
-
-    .video-shell {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      background: #0d1118;
-    }
-
-    .video-shell video {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      background: #0d1118;
-    }
-
-    .video-caption {
-      min-height: 3.55rem;
-      padding: 0.78rem 0.78rem 0.82rem;
-      color: #26374f;
-      font-size: 0.83rem;
-      font-weight: 700;
-      line-height: 1.35;
-      text-align: center;
-      overflow-wrap: anywhere;
-    }
-
-    .path-note {
-      max-width: 980px;
-      margin: 2.1rem auto 0;
-      padding: 0.95rem 1.15rem;
-      color: #4b5969;
-      background: #f8fafc;
-      border: 1px dashed #cbd6e3;
-      border-radius: 12px;
-      font-size: 0.86rem;
-      line-height: 1.55;
-    }
-
-    .path-note code {
-      color: #17478f;
-      background: transparent;
-      font-weight: 700;
-      overflow-wrap: anywhere;
-    }
-
-    .site-footer {
-      padding: 2.2rem 1.5rem;
-      color: #6b7788;
-      background: #f8fafc;
-      border-top: 1px solid var(--page-border);
-      font-size: 0.9rem;
-      text-align: center;
-    }
-
-    .scroll-top {
-      position: fixed;
-      right: 1.2rem;
-      bottom: 1.2rem;
-      z-index: 50;
-      display: none;
-      width: 2.8rem;
-      height: 2.8rem;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
-      background: var(--page-blue);
-      border: 0;
-      border-radius: 50%;
-      box-shadow: 0 8px 24px rgba(31, 95, 191, 0.28);
-      cursor: pointer;
-    }
-
-    .scroll-top.is-visible {
-      display: flex;
-    }
-
-    @media (max-width: 1100px) {
-      .video-grid.grid-5 {
-        --columns: 3;
-        max-width: 920px;
-      }
-    }
-
-    @media (max-width: 820px) {
-      .project-hero .hero-body {
-        padding: 3.4rem 1.15rem 3rem;
-      }
-
-      .page-section {
-        padding: 3.3rem 1rem;
-      }
-
-      .pdf-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .pdf-frame {
-        height: 480px;
-      }
-
-      .video-grid.grid-3,
-      .video-grid.grid-5 {
-        --columns: 2;
-        max-width: 720px;
-      }
-
-      .video-grid.cruise-evade-video-grid {
-        --columns: 1;
-        max-width: 720px;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .publication-title {
-        font-size: 2.15rem !important;
-      }
-
-      .desktop-title-break {
-        display: none;
-      }
-
-      .abstract-box p {
-        font-size: 1rem;
-        text-align: left;
-      }
-
-      .pdf-frame {
-        height: 430px;
-      }
-
-      .video-grid.grid-2,
-      .video-grid.grid-3,
-      .video-grid.grid-5 {
-        --columns: 1;
-        max-width: 520px;
-      }
-
-      .video-caption {
-        min-height: auto;
-      }
-    }
-
-
-    /*
-      The Simulation Demo PDF is a single ultra-wide page (about 3.93:1).
-      Give only this PDF a shorter, adaptive viewer so the card no longer
-      contains a large empty area below the page.
-    */
-    .pdf-grid.is-single.simulation-pdf-grid {
-      max-width: none;
-      width: 100%;
-    }
-
-    .simulation-pdf-card {
-      width: 100%;
-      max-width: none;
-      margin: 0 auto;
-    }
-
-    .cruise-pdf-card {
-      width: 100%;
-      max-width: 576px;
-      margin: 0 auto;
-    }
-  </style>
+  <title>AWARE · Unleashing the Agility of Wheeled-Legged Robots for High-Dynamic Reflexive Obstacle Evasion</title>
+  <meta name="description" content="AWARE learns when to roll, step or combine both to evade moving obstacles. Explore the paper, simulation results and experiments on the M20 wheeled-legged robot.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="citation_title" content="Unleashing the Agility of Wheeled-Legged Robots for High-Dynamic Reflexive Obstacle Evasion">
+  <meta name="citation_author" content="Yongen Zhao">
+  <meta name="citation_author" content="Zihao Xu">
+  <meta name="citation_author" content="Wenzhi Lu">
+  <meta name="citation_author" content="Zhen Chu">
+  <meta name="citation_author" content="Kailin Lyu">
+  <meta name="citation_author" content="Hao Sun">
+  <meta name="citation_author" content="Ce Hao">
+  <meta name="citation_journal_title" content="IEEE Robotics and Automation Letters">
+  <meta name="citation_publication_date" content="2026/11">
+  <meta name="citation_volume" content="11">
+  <meta name="citation_issue" content="11">
+  <meta name="citation_firstpage" content="13589">
+  <meta name="citation_lastpage" content="13596">
+  <meta name="citation_doi" content="10.1109/LRA.2026.3741790">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2604.23761">
+  <link rel="canonical" href="https://aware-ral-2026.github.io/">
+  <link rel="icon" href="./static/editions/sidestep.svg">
+  <link rel="stylesheet" href="./static/editions/common.css">
+  <link rel="stylesheet" href="./static/editions/journal.css">
+  <link rel="stylesheet" href="./static/css/cruise-evade.css">
+  <link rel="stylesheet" href="./static/editions/paper.css">
+  <script src="./static/js/cruise-evade.js" defer></script>
+  <script src="./static/editions/interactions.js" defer></script>
+  <script src="./static/editions/paper.js" defer></script>
 </head>
+<body id="top" class="journal publication">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap nav">
+      <a class="venue" href="https://ieeexplore.ieee.org/document/11726874/" target="_blank" rel="noopener" aria-label="RA-L 2026, IEEE Robotics and Automation Letters. Open the paper on IEEE Xplore">
+        <span class="venue-edition">
+          <span class="ral-mark">RA-L</span>
+          <time datetime="2026-11">2026</time>
+        </span>
+        <span class="journal-name">IEEE Robotics and Automation Letters</span>
+      </a>
+      <nav id="menu" aria-label="Sections"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#experiments">Experiments</a><a href="#results">Results</a><a href="#videos">Videos</a><a href="#citation">BibTeX</a></nav>
+      <a class="contact-link" href="#contact"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Contact us</a>
+      <button type="button" class="mobile" aria-controls="menu" aria-expanded="false" aria-label="Toggle menu"><svg class="ico menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
+    </div>
+  </header>
+  <main id="main">
+    <header class="wrap title-block">
+      <div class="project-name"><img src="./static/editions/aware-sidestep.svg" alt="AWARE" width="418" height="112"></div>
+      <h1>Unleashing the Agility of <span>Wheeled-Legged</span> Robots <br>for <em><span>High-Dynamic</span> Reflexive Obstacle Evasion</em></h1>
+      <div id="authors" class="byline" aria-label="Authors">
+        <span>Yongen Zhao<sup>1,2</sup></span>
+        <span>Zihao Xu<sup>3</sup></span>
+        <span>Wenzhi Lu<sup>1</sup></span>
+        <span>Zhen Chu<sup>4</sup></span>
+        <span>Kailin Lyu<sup>2,5</sup></span>
+        <span>Hao Sun<sup>6</sup></span>
+        <span>Ce Hao<sup>2</sup></span>
+      </div>
+      <div class="institutions" aria-label="Affiliations">
+        <span><sup>1</sup>Tianjin University</span>
+        <span><sup>2</sup>Beijing Zhongguancun Academy</span>
+        <span><sup>3</sup>National University of Singapore</span>
+        <span><sup>4</sup>DEEP Robotics</span>
+        <span><sup>5</sup>Institute of Automation, Chinese&nbsp;Academy&nbsp;of&nbsp;Sciences</span>
+        <span><sup>6</sup>Guangzhou Automobile Group</span>
+      </div>
+      <div class="acceptance">
+        <p>Our paper was <strong>accepted by IEEE Robotics and Automation <span>Letters (RA-L)</span></strong>
+          on&nbsp;<time datetime="2026-09-19">September 19, 2026</time>.</p>
+        <p class="conference">AWARE is eligible for presentation at <strong>ICRA 2027</strong> in <span>Seoul, South Korea</span>,
+          <strong><time datetime="2027-05-24">May 24</time>–<time datetime="2027-05-28">28, 2027</time></strong>.</p>
+      </div>
+      <div class="logos" role="group" aria-label="Participating institutions"><img alt="Tianjin University" height="288" src="./static/images/affiliations/tianjin-university-white.png" width="924"/><img alt="Beijing Zhongguancun Academy" height="68" src="./static/images/affiliations/zhongguancun-academy-seal.jpg" width="68"/><img alt="National University of Singapore" height="53" src="./static/images/affiliations/nus.svg" width="116"/><img alt="DEEP Robotics" height="22" src="./static/images/affiliations/deep-robotics.svg" width="176"/></div>
+      <div class="resources" aria-label="Paper resources">
+        <a class="btn primary" href="https://ieeexplore.ieee.org/document/11726874/" target="_blank" rel="noopener"><svg class="ico file" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v6h5M9 13h7M9 17h5"/></svg> IEEE<span class="xplore">&nbsp;Xplore</span></a>
+        <a class="btn" href="https://arxiv.org/abs/2604.23761" target="_blank" rel="noopener"><svg class="ico arxiv" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h12v15H8ZM4 6v15h12M11 7h6M11 11h6M11 14h3"/></svg> arXiv</a>
+        <a class="btn" href="#videos"><svg class="ico play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 20 12 6.5 20.5Z"/></svg> Videos</a>
+        <a class="btn" href="#citation"><svg class="ico citation" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7v8l-4 5H4l3-6H3zM14 6h7v8l-4 5h-2l3-6h-4z"/></svg> BibTeX</a>
+      </div>
+    </header>
 
-<body>
-  <button id="scrollTop" class="scroll-top" type="button" aria-label="Back to top" title="Back to top">
-    <i class="fas fa-chevron-up" aria-hidden="true"></i>
-  </button>
-
-  <main>
-    <section class="hero project-hero">
-      <div class="hero-body">
-        <div class="hero-inner">
-          <div class="project-acronym">AWARE</div>
-          <h1 class="title publication-title">Unleashing the Agility of Wheeled-Legged Robots<br class="desktop-title-break">for High-Dynamic Reflexive Obstacle Evasion</h1>
-          <p class="publication-subtitle">
-            Adaptive Wheeled-Legged Avoidance and Reflexive Evasion
-          </p>
-
-          <div class="publication-authors">
-            <span class="author-placeholder">
-              Yongen Zhao<sup>1,2</sup>, Zihao Xu<sup>3</sup>, Wenzhi Lu<sup>1</sup>,
-              Zhen Chu<sup>4</sup>, Kailin Lyu<sup>2,5</sup>, Hao Sun<sup>6</sup>, and Ce Hao<sup>2</sup>
-            </span>
-            <span class="affiliation-placeholder">
-              <sup>1</sup>School of Mechanical Engineering, Tianjin University, Tianjin, China
-              &nbsp;&middot;&nbsp;
-              <sup>2</sup>Beijing Zhongguancun Academy, Beijing, China
-              <br>
-              <sup>3</sup>School of Computing, National University of Singapore, Singapore
-              &nbsp;&middot;&nbsp;
-              <sup>4</sup>Deep Robotics, Hangzhou, China
-              <br>
-              <sup>5</sup>Institute of Automation, Chinese Academy of Sciences, Beijing, China
-              &nbsp;&middot;&nbsp;
-              <sup>6</sup>Guangzhou Automobile Group Co., Ltd., Guangzhou, China
-            </span>
+    <figure class="wrap teaser" id="showcase" data-loop>
+      <div class="teaser-media">
+        <div class="screens">
+          <div class="pane-image">
+            <video class="" data-id="0" aria-label="Forward lunge" muted playsinline preload="none" poster="./static/editions/stills/roll-sim.webp" src="static/videos/SIMULATION/Forward%20Lunge.mp4"></video>
+            <span class="scene-tag">Simulation</span>
+            <span class="pane-label" hidden>Forward lunge</span>
+            <button type="button" class="open-video" data-action="expand" aria-label="Open Simulation clip" title="Open Simulation clip"><svg class="ico expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></button>
           </div>
+          <div class="pane-image">
+            <video class="" data-id="13" aria-label="Ball along the X axis" muted playsinline preload="none" poster="./static/editions/stills/roll-m20.webp" src="static/videos/REAL-ROBOT/reflexive_evasion/reflexive_x_ball_2.mp4"></video>
+            <span class="scene-tag">M20 hardware</span>
+            <span class="pane-label" hidden>Ball along the X axis</span>
+            <button type="button" class="open-video" data-action="expand" aria-label="Open M20 hardware clip" title="Open M20 hardware clip"><svg class="ico expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></button>
+          </div>
+        </div>
+        <div class="transport">
+          <button type="button" class="round toggle" data-action="play" aria-label="Play video"><svg class="ico play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 20 12 6.5 20.5Z"/></svg><svg class="ico pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+          <button type="button" class="restart" data-action="restart" aria-label="Play from start" title="Play from start"><svg class="ico replay" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+          <input class="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Scrub both clips">
+          <output class="mono" aria-label="Clip progress" aria-live="off">0%</output>
+          <button class="rate" type="button" data-action="speed" title="Change playback speed" aria-label="Change playback speed">1×</button>
+        </div>
+      </div>
+      <div class="maneuvers" role="group" aria-label="Choose a maneuver">
+        <button type="button" data-pair="0,13" data-stills="roll-sim,roll-m20" data-hardware-window="0.93,2.53" aria-pressed="true">Rolling</button>
+        <button type="button" data-pair="1,16" data-stills="step-sim,step-m20" data-hardware-window="1.43,2.366" aria-pressed="false">Stepping</button>
+        <button type="button" data-pair="3,5" data-stills="switch-sim,switch-m20" data-hardware-window="0.54,5.30" aria-pressed="false">Cruise–evade</button>
+      </div>
+      <figcaption>
+        <strong>AWARE</strong> (Adaptive Wheeled-Legged Avoidance and Reflexive Evasion) learns when to roll, step or combine both motions to avoid an approaching obstacle. <span id="pair-note" aria-live="polite">Watch how the wheels accelerate the robot out of the obstacle’s path.</span>
+        <small>The clips show separate trials, timed to compare the evasive maneuvers. Open either clip to watch the full trial.</small>
+      </figcaption>
+    </figure>
 
-          <div class="link-row" aria-label="Project navigation">
-            <a class="button project-link" href="https://arxiv.org/pdf/2604.23761" target="_blank" rel="noopener">
-              <span class="icon icon-paper" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5A2.5 2.5 0 0 0 17.5 16H6.5A2.5 2.5 0 0 0 4 18.5V5.5Z"></path><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"></path><path d="M8 7h8M8 10h8"></path></svg></span>
-              <span>Paper</span>
+    <section id="abstract" class="wrap chapter">
+      <h2>Abstract</h2>
+      <div class="prose"><p>Wheeled-legged robots combine the efficiency of rolling with the adaptability of legged locomotion, offering unique agility for dynamic environments. However, enabling rapid reflexive evasion remains challenging due to the coexistence of heterogeneous wheel–leg dynamics, hybrid locomotion modes, and non-holonomic constraints. In this work, we investigate how wheeled-legged robots can exploit their hybrid morphology for high-dynamic obstacle avoidance. We propose AWARE, a hierarchical reinforcement learning framework that decomposes avoidance into navigation-avoidance and reflexive-evasion regimes coordinated by a threat-conditioned high-level policy. By learning specialized low-level experts, AWARE autonomously discovers distinct rolling-, stepping-, and hybrid-dominated evasive behaviors, including forward lunges and lateral dodges. Simulation experiments across different reaction times and approach directions, together with real-robot evaluations on the M20 platform, demonstrate improved evasion capability and effective online transition between locomotion regimes. These results highlight the potential of exploiting hybrid wheel–leg actuation for agile and reactive mobility in dynamic environments.</p></div>
+    </section>
+
+    <section id="method" class="wrap chapter">
+      <h2>Method</h2>
+      <div class="prose">
+        <p>AWARE uses a hierarchical reinforcement learning controller. A high-level policy estimates the threat from the obstacle’s relative position and velocity, then chooses a velocity command and one of two locomotion experts. One expert navigates around obstacles when time permits. The other executes rapid evasive maneuvers when the gap closes quickly.</p>
+      </div>
+      <div id="pipeline">
+        <figure class="sheet">
+        <a class="media figure-link" data-type="figure" data-name="Figure 1. AWARE architecture." href="./static/pdfs/pipeline.pdf" aria-label="Enlarge Figure 1. AWARE architecture.">
+          <img alt="AWARE control architecture, two-stage training and real-robot deployment" height="1288" loading="lazy" sizes="(max-width: 850px) 94vw, (max-width: 1350px) 87vw, 1180px" src="./static/images/previews/pipeline.webp" srcset="./static/images/previews/pipeline-small.webp 960w, ./static/images/previews/pipeline.webp 1920w" width="1920"/><span class="enlarge"><svg class="ico expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></span>
+        </a>
+        <figcaption><strong>Figure 1. AWARE architecture.</strong> The two experts train separately before the high-level policy learns which one to use.</figcaption>
+      </figure>
+      </div>
+    </section>
+
+    <section class="wrap chapter" id="experiments">
+      <h2>Experiments</h2>
+      <div class="prose" id="simulation-experiments">
+        <p>In Isaac Lab, the robot accelerates forward on its wheels to avoid obstacles crossing its path and steps sideways to dodge head-on approaches. On the physical M20, we tested approaches from the front, sides and diagonals, including trials that required switching between navigation and reflexive evasion.</p>
+      </div>
+      <figure class="sheet">
+        <a class="media figure-link" data-type="figure" data-name="Figure 2. Simulated obstacle avoidance." href="./static/pdfs/simulation_demo.pdf" aria-label="Enlarge Figure 2. Simulated obstacle avoidance.">
+          <img alt="Six simulated sequences of the robot evading incoming obstacles" height="733" loading="lazy" sizes="(max-width: 1810px) 95vw, 1720px" src="./static/images/previews/simulation_demo.webp" srcset="./static/images/previews/simulation_demo-small.webp 1440w, ./static/images/previews/simulation_demo.webp 2880w" width="2880"/><span class="enlarge"><svg class="ico expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></span>
+        </a>
+        <figcaption><strong>Figure 2. Simulated obstacle avoidance.</strong> Red obstacles trigger evasive maneuvers. The silver obstacle illustrates a lower-threat approach.</figcaption>
+      </figure>
+      <div class="twins">
+        <figure class="sheet">
+        <a class="media figure-link" data-type="figure" data-name="Figure 3. Cruise–evade switching." href="./static/pdfs/cruise-evade.pdf" aria-label="Enlarge Figure 3. Cruise–evade switching.">
+          <img alt="Robot switching from cruising to evasion and back after the obstacle passes" height="712" loading="lazy" sizes="(max-width: 650px) 93vw, (max-width: 1810px) 46vw, 836px" src="./static/images/previews/cruise-evade.webp" srcset="./static/images/previews/cruise-evade-small.webp 720w, ./static/images/previews/cruise-evade.webp 1280w" width="1280"/><span class="enlarge"><svg class="ico expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></span>
+        </a>
+        <figcaption><strong>Figure 3. Cruise–evade switching.</strong> The robot interrupts cruising to evade the obstacle, then resumes its original motion.</figcaption>
+      </figure>
+        <figure class="sheet" id="real-robot-demonstration">
+        <a class="media figure-link" data-type="figure" data-name="Figure 4. Physical M20 trials." href="./static/pdfs/real_robot_demo.pdf" aria-label="Enlarge Figure 4. Physical M20 trials.">
+          <img alt="Four real-world trials showing the robot avoiding incoming objects" height="929" loading="lazy" sizes="(max-width: 650px) 93vw, (max-width: 1810px) 46vw, 836px" src="./static/images/previews/real_robot_demo.webp" srcset="./static/images/previews/real_robot_demo-small.webp 960w, ./static/images/previews/real_robot_demo.webp 1920w" width="1920"/><span class="enlarge"><svg class="ico expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></span>
+        </a>
+        <figcaption><strong>Figure 4. Physical M20 trials.</strong> Red marks evasion, blue marks navigation, and green marks recovery.</figcaption>
+      </figure>
+      </div>
+    </section>
+
+    <section class="wrap chapter" id="results">
+      <h2>Results</h2>
+      <div class="prose">
+        <p>In simulation, the robot avoided 29.4% of obstacles when it had less than one second to react. With one to two seconds, the success rate rose to 93.1%. Each interval includes 1,300 trials across five reaction times and 13 approach directions.</p>
+      </div>
+      <div class="outcomes">
+        <div class="chart"><h3>Simulation</h3>
+        <p>Select a reaction time to inspect the avoidance success rate and mean maneuver distance.</p>
+        <div class="bars" role="group" aria-label="Available reaction time in simulation"><button class="bar" type="button" data-time="0–1" data-rate="29.4" data-ci="27.0–31.9" data-dist="0.751" aria-pressed="false">
+          <span>0–1 s</span><span class="track"><span style="width:29.4%"></span></span><b>29.4%</b></button><button class="bar" type="button" data-time="1–2" data-rate="93.1" data-ci="91.6–94.3" data-dist="0.626" aria-pressed="true">
+          <span>1–2 s</span><span class="track"><span style="width:93.1%"></span></span><b>93.1%</b></button><button class="bar" type="button" data-time="2–3" data-rate="97.3" data-ci="96.3–98.1" data-dist="0.580" aria-pressed="false">
+          <span>2–3 s</span><span class="track"><span style="width:97.3%"></span></span><b>97.3%</b></button></div>
+        <div class="readout" aria-live="polite">
+          <div><small>95% confidence interval</small><strong id="ci">91.6–94.3%</strong></div>
+          <div><small>Mean maneuver distance</small><strong id="distance">0.626 m</strong></div>
+        </div>
+      </div>
+        <div class="hardware">
+          <h3>Physical M20</h3>
+          <p>The M20 used motion capture to track its own motion and the approaching obstacle during reflexive evasion trials.</p>
+          <dl>
+            <div><dt>Hardware trials</dt><dd>75</dd></div>
+            <div><dt>Avoidance success rate</dt><dd>71%</dd></div>
+            <div><dt>Mean maneuver distance</dt><dd>1.2 m</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap chapter archive" id="videos" aria-labelledby="video-title">
+      <h2 id="video-title">Videos</h2>
+      <nav class="video-links" aria-label="Video sections">
+        <a href="#simulation-demo">Simulation <sup>2</sup></a>
+        <a href="#cruise-evade-switch">Cruise–evade <sup>3</sup></a>
+        <a href="#real-robot-demo">Real robot <sup>13</sup></a>
+      </nav>
+
+      <section class="video-section" id="simulation-demo" aria-labelledby="sim-title">
+        <h3 id="sim-title">Simulation</h3>
+        <div class="clips columns-2">
+          <a class="media clip" data-type="video" data-id="0" data-tags="sim" href="static/videos/SIMULATION/Forward%20Lunge.mp4" data-name="Forward lunge">
+            <span class="shot"><img src="./static/images/posters/forward-lunge.webp" srcset="./static/images/posters/forward-lunge.webp 960w, ./static/images/posters/hd/forward-lunge.webp 1600w" sizes="(max-width: 650px) 93vw, (max-width: 1810px) 47vw, 843px" width="960" height="540" decoding="async" loading="lazy" alt=""><span class="play-icon"><svg class="ico play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 20 12 6.5 20.5Z"/></svg></span></span>
+            <span class="clip-name">Forward lunge</span>
+          </a>
+          <a class="media clip" data-type="video" data-id="1" data-tags="sim" href="static/videos/SIMULATION/Lateral%20Dodge.mp4" data-name="Lateral dodge">
+            <span class="shot"><img src="./static/images/posters/lateral-dodge.webp" srcset="./static/images/posters/lateral-dodge.webp 960w, ./static/images/posters/hd/lateral-dodge.webp 1600w" sizes="(max-width: 650px) 93vw, (max-width: 1810px) 47vw, 843px" width="960" height="540" decoding="async" loading="lazy" alt=""><span class="play-icon"><svg class="ico play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 20 12 6.5 20.5Z"/></svg></span></span>
+            <span class="clip-name">Lateral dodge</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="video-section" id="cruise-evade-switch" aria-labelledby="cruise-title">
+        <h3 id="cruise-title">Cruise–evade</h3>
+        <div class="clips columns-3">
+          <a class="media clip" data-type="video" data-id="2" data-tags="cruise" href="static/videos/cruise-evade/cruise_evade_dual_2026-07-16.mp4" data-name="Cruise and recover">
+            <span class="shot"><img src="./static/images/posters/cruise-dual.webp" width="1920" height="1080" decoding="async" loading="lazy" alt=""><span class="play-icon"><svg class="ico play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 20 12 6.5 20.5Z"/></svg></span></span>
+            <span class="clip-name">Cruise and recover</span>
+          </a>
+          <a class="media clip" data-type="video" data-id="3" data-tags="cruise" href="static/videos/cruise-evade/Flat-Cruise-Evade-18_2352_vmax3_acc5_trigger3_ball5_cmdHold0_videoHold4_recover0.2_initx-1_wheelsUnlocked_headless_1080p.mp4" data-name="Cruise with free wheels">
+            <span class="shot"><img src="./static/images/posters/cruise-unlocked.webp" width="1920" height="1080" decoding="async" loading="lazy" alt=""><span class="play-icon"><svg class="ico play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 20 12 6.5 20.5Z"/></svg></span></span>
+            <span class="clip-name">Cruise with free wheels</span>
+          </a>
+          <a class="media clip" data-type="video" data-id="4" data-tags="cruise" href="static/videos/cruise-evade/Flat-Cruise-Evade-V3_2026-07-18_1637_y0_line1_recede11m_yJump4999_wheelsLocked_headless_1080p.mp4" data-name="Cruise with locked wheels">
+            <span class="shot"><img src="./static/images/posters/cruise-locked.webp" width="1920" height="1080" decoding="async" loading="lazy" alt=""><span class="play-icon"><svg class="ico play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 20 12 6.5 20.5Z"/></svg></span></span>
+            <span class="clip-name">Cruise with locked wheels</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="video-section" id="real-robot-demo" aria-labelledby="real-title">
+        <h3 id="real-title">Real robot</h3>
+        <nav class="video-links robot-links" aria-label="Real robot video sections">
+          <a href="#switching-modes">Switching modes <sup>2</sup></a>
+          <a href="#navigation">Navigation <sup>3</sup></a>
+          <a href="#reflexive-evasion">Reflexive evasion <sup>8</sup></a>
+        </nav>
+        <section class="robot-section" id="switching-modes" aria-labelledby="switching-title">
+          <h4 id="switching-title">Switching modes</h4>
+          <div class="clips columns-2">
+            <a class="media clip" data-type="video" data-id="5" data-tags="real mixed" href="static/videos/REAL-ROBOT/mixed_mode/mixed_box.mp4" data-name="Box approach">
+              <span class="shot"><img src="./static/images/posters/mixed-box.webp" srcset="./static/images/posters/mixed-box.webp 960w, ./static/images/posters/hd/mixed-box.webp 1600w" sizes="(max-width: 650px) 93vw, (max-width: 1810px) 47vw, 843px" width="960" height="540" decoding="async" loading="lazy" alt=""><span class="play-icon"><svg class="ico play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 20 12 6.5 20.5Z"/></svg></span></span>
+              <span class="clip-name">Box approach</span>
             </a>
-            <a class="button project-link" href="#pipeline">
-              <span class="icon icon-pipeline" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="5" rx="1"></rect><rect x="15" y="3" width="6" height="5" rx="1"></rect><rect x="9" y="16" width="6" height="5" rx="1"></rect><path d="M6 8v4h12V8M12 12v4"></path></svg></span>
-              <span>Pipeline</span>
-            </a>
-            <a class="button project-link" href="#simulation-experiments">
-              <span class="icon icon-pdf" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v5h5M8 16h2.5a1.5 1.5 0 0 0 0-3H8v5M14 13h2a1.5 1.5 0 0 1 0 3h-2v-3ZM14 16h2"></path></svg></span>
-              <span>Simulation PDFs</span>
-            </a>
-            <a class="button project-link" href="#simulation-demo">
-              <span class="icon icon-simulation" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m10 9 5 3-5 3V9Z"></path></svg></span>
-              <span>Simulation Demo</span>
-            </a>
-            <a class="button project-link" href="#real-robot-demo">
-              <span class="icon icon-robot" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="12" rx="2"></rect><path d="M12 4v3M8 12h.01M16 12h.01M9 16h6M3 11v4M21 11v4"></path></svg></span>
-              <span>Real Robot Demo</span>
+            <a class="media clip" data-type="video" data-id="6" data-tags="real mixed" href="static/videos/REAL-ROBOT/mixed_mode/mixed_foot.mp4" data-name="Foot approach">
+              <span class="shot"><img src="./static/images/posters/mixed-foot.webp" srcset="./static/images/posters/mixed-foot.webp 960w, ./static/images/posters/hd/mixed-foot.webp 1600w" sizes="(max-width: 650px) 93vw, (max-width: 1810px) 47vw, 843px" width="960" height="540" decoding="async" loading="lazy" alt=""><span class="play-icon"><svg class="ico play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 20 12 6.5 20.5Z"/></svg></span></span>
+              <span class="clip-name">Foot approach</span>
             </a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="abstract" class="page-section">
-      <div class="content-container">
-        <p class="section-kicker">Overview</p>
-        <h2 class="title section-title">Abstract</h2>
-        <div class="abstract-box">
-          <p>
-            Wheeled-legged robots combine the energy efficiency of wheeled locomotion with the terrain adaptability of legged systems, making them promising platforms for agile mobility in complex and dynamic environments. However, enabling high-dynamic reflexive evasion against fast-moving obstacles remains challenging due to the hybrid morphology, mode coupling, and non-holonomic constraints of such platforms. In this work, we propose <strong>AWARE</strong> (Adaptive Wheeled-Legged Avoidance and Reflexive Evasion), a hierarchical reinforcement learning framework for high-dynamic obstacle avoidance in wheeled-legged robots. The proposed system naturally exhibits diverse emergent gaits and evasive behaviors, including forward lunge and lateral dodge, thereby leveraging the robot's hybrid morphology to enhance agility under highly dynamic threats. Extensive experiments in Isaac Lab simulation and real-world deployment on the M20 platform across diverse dynamic scenarios demonstrate that AWARE achieves robust and agile obstacle avoidance while revealing behaviorally distinct evasive strategies. These results highlight both the practical effectiveness of AWARE and the intrinsic reflexive agility of wheeled-legged robots.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="pipeline" class="page-section is-soft">
-      <div class="content-container">
-        <p class="section-kicker">Method</p>
-        <h2 class="title section-title">Pipeline</h2>
-
-        <div class="pdf-grid is-single">
-          <article class="clean-pdf-card">
-            <h3 class="clean-pdf-title">AWARE Pipeline</h3>
-            <div class="pdf-canvas-stack" data-pdf="static/pdfs/pipeline.pdf" aria-label="AWARE pipeline PDF preview">
-              <div class="pdf-loading">Loading pipeline preview...</div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="simulation-experiments" class="page-section">
-      <div class="wide-container">
-        <p class="section-kicker">Evaluation</p>
-        <h2 class="title section-title">Simulation Experiments</h2>
-        <p class="section-lead">Simulation results are organized into the general reflexive-evasion demonstration and the cruise-evade switching experiments.</p>
-
-        <div class="pdf-grid is-single simulation-pdf-grid">
-          <article class="clean-pdf-card simulation-pdf-card">
-            <h3 class="clean-pdf-title">Simulation Demo</h3>
-            <div class="pdf-canvas-stack" data-pdf="static/pdfs/simulation_demo.pdf" aria-label="Simulation demo PDF preview">
-              <div class="pdf-loading">Loading Simulation Demo preview...</div>
-            </div>
-          </article>
-
-          <article class="clean-pdf-card cruise-pdf-card">
-            <h3 class="clean-pdf-title">Cruise-Evade</h3>
-            <div class="pdf-canvas-stack" data-pdf="static/pdfs/cruise-evade.pdf" aria-label="Cruise-Evade PDF preview">
-              <div class="pdf-loading">Loading Cruise-Evade preview...</div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="simulation-demo" class="page-section is-soft">
-      <div class="wide-container simulation-video-container">
-        <p class="section-kicker">Simulation Videos</p>
-        <h2 class="title section-title">Simulation Demo</h2>
-
-        <div class="demo-group">
-          <h3 class="subsection-heading">Reflexive Evasion Demo</h3>
-
-          <div class="video-grid grid-2">
-            <figure class="video-card">
-              <div class="video-shell">
-                <video controls muted loop playsinline preload="metadata">
-                  <source src="static/videos/SIMULATION/Forward%20Lunge.mp4" type="video/mp4">
-                  Your browser does not support MP4 video.
-                </video>
-              </div>
-              <figcaption class="video-caption">Forward Lunge</figcaption>
-            </figure>
-
-            <figure class="video-card">
-              <div class="video-shell">
-                <video controls muted loop playsinline preload="metadata">
-                  <source src="static/videos/SIMULATION/Lateral%20Dodge.mp4" type="video/mp4">
-                  Your browser does not support MP4 video.
-                </video>
-              </div>
-              <figcaption class="video-caption">Lateral Dodge</figcaption>
-            </figure>
+        </section>
+        <section class="robot-section" id="navigation" aria-labelledby="navigation-title">
+          <h4 id="navigation-title">Navigation</h4>
+          <div class="clips columns-3">
+            <a class="media clip" data-type="video" data-id="7" data-tags="real nav" href="static/videos/REAL-ROBOT/navigation-level_evasion/nav_xy_box.mp4" data-name="Diagonal approach">
+              <span class="shot"><img src="./static/images/posters/nav-xy-box.webp" srcset="./static/images/posters/nav-xy-box.webp 960w, ./static/images/posters/hd/nav-xy-box.webp 1600w" sizes="(max-width: 650px) 93vw, (max-width: 1810px) 31vw, 550px" width="960" height="540" decoding="async" loading="lazy" alt=""><span class="play-icon"><svg class="ico play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 20 12 6.5 20.5Z"/></svg></span></span>
+              <span class="clip-name">Diagonal approach</span>
+            </a>
+            <a class="media clip" data-type="video" data-id="8" data-tags="real nav" href="static/videos/REAL-ROBOT/navigation-level_evasion/navigation_x.mp4" data-name="Longitudinal approach">
+              <span class="shot"><img src="./static/images/posters/navigation-x.webp" srcset="./static/images/posters/navigation-x.webp 960w, ./static/images/posters/hd/navigation-x.webp 1600w" sizes="(max-width: 650px) 93vw, (max-width: 1810px) 31vw, 550px" width="960" height="540" decoding="async" loading="lazy" alt=""><span class="play-icon"><svg class="ico play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 20 12 6.5 20.5Z"/></svg></span></span>
+              <span class="clip-name">Longitudinal approach</span>
+            </a>
+            <a class="media clip" data-type="video" data-id="9" data-tags="real nav" href="static/videos/REAL-ROBOT/navigation-level_evasion/navigation_y.mp4" data-name="Lateral approach">
+              <span class="shot"><img src="./static/images/posters/navigation-y.webp" srcset="./static/images/posters/navigation-y.webp 960w, ./static/images/posters/hd/navigation-y.webp 1600w" sizes="(max-width: 650px) 93vw, (max-width: 1810px) 31vw, 550px" width="960" height="540" decoding="async" loading="lazy" alt=""><span class="play-icon"><svg class="ico play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 20 12 6.5 20.5Z"/></svg></span></span>
+              <span class="clip-name">Lateral approach</span>
+            </a>
           </div>
-        </div>
-
-        <div class="demo-group">
-          <h3 class="subsection-heading">Cruise-Evade Switch</h3>
-
-          <div class="video-grid grid-3 cruise-evade-video-grid">
-            <figure class="video-card">
-              <div class="video-shell">
-                <video controls autoplay muted loop playsinline preload="metadata">
-                  <source src="static/videos/cruise-evade/cruise_evade_dual_2026-07-16.mp4" type="video/mp4">
-                </video>
-              </div>
-              <figcaption class="video-caption">Cruise-Evade Dual</figcaption>
-            </figure>
-
-            <figure class="video-card">
-              <div class="video-shell">
-                <video controls autoplay muted loop playsinline preload="metadata">
-                  <source src="static/videos/cruise-evade/Flat-Cruise-Evade-18_2352_vmax3_acc5_trigger3_ball5_cmdHold0_videoHold4_recover0.2_initx-1_wheelsUnlocked_headless_1080p.mp4" type="video/mp4">
-                </video>
-              </div>
-              <figcaption class="video-caption">Cruise-Evade Dual</figcaption>
-            </figure>
-
-            <figure class="video-card">
-              <div class="video-shell">
-                <video controls autoplay muted loop playsinline preload="metadata">
-                  <source src="static/videos/cruise-evade/Flat-Cruise-Evade-V3_2026-07-18_1637_y0_line1_recede11m_yJump4999_wheelsLocked_headless_1080p.mp4" type="video/mp4">
-                </video>
-              </div>
-              <figcaption class="video-caption">Flat Cruise-Evade V3</figcaption>
-            </figure>
+        </section>
+        <section class="robot-section" id="reflexive-evasion" aria-labelledby="reflexive-title">
+          <h4 id="reflexive-title">Reflexive evasion</h4>
+          <div class="clips columns-4">
+            <a class="media clip" data-type="video" data-id="10" data-tags="real reflex" href="static/videos/REAL-ROBOT/reflexive_evasion/reflexive_diagonal_ball_stepping.mp4" data-name="Diagonal ball · stepping">
+              <span class="shot"><img src="./static/images/posters/reflexive-diagonal-ball-stepping.webp" srcset="./static/images/posters/reflexive-diagonal-ball-stepping.webp 768w, ./static/images/posters/hd/reflexive-diagonal-ball-stepping.webp 1280w" sizes="(max-width: 650px) 93vw, (max-width: 1060px) 47vw, (max-width: 1810px) 23vw, 405px" width="768" height="432" decoding="async" loading="lazy" alt=""><span class="play-icon"><svg class="ico play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 20 12 6.5 20.5Z"/></svg></span></span>
+              <span class="clip-name">Diagonal ball · stepping</span>
+            </a>
+            <a class="media clip" data-type="video" data-id="11" data-tags="real reflex" href="static/videos/REAL-ROBOT/reflexive_evasion/reflexive_diagonal_box_hybrid.mp4" data-name="Diagonal box · hybrid">
+              <span class="shot"><img src="./static/images/posters/reflexive-diagonal-box-hybrid.webp" srcset="./static/images/posters/reflexive-diagonal-box-hybrid.webp 768w, ./static/images/posters/hd/reflexive-diagonal-box-hybrid.webp 1280w" sizes="(max-width: 650px) 93vw, (max-width: 1060px) 47vw, (max-width: 1810px) 23vw, 405px" width="768" height="432" decoding="async" loading="lazy" alt=""><span class="play-icon"><svg class="ico play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 20 12 6.5 20.5Z"/></svg></span></span>
+              <span class="clip-name">Diagonal box · hybrid</span>
+            </a>
+            <a class="media clip" data-type="video" data-id="12" data-tags="real reflex" href="static/videos/REAL-ROBOT/reflexive_evasion/reflexive_diagonal_box_stepping.mp4" data-name="Diagonal box · stepping">
+              <span class="shot"><img src="./static/images/posters/reflexive-diagonal-box-stepping.webp" srcset="./static/images/posters/reflexive-diagonal-box-stepping.webp 702w, ./static/images/posters/hd/reflexive-diagonal-box-stepping.webp 1170w" sizes="(max-width: 650px) 93vw, (max-width: 1060px) 47vw, (max-width: 1810px) 23vw, 405px" width="702" height="432" decoding="async" loading="lazy" alt=""><span class="play-icon"><svg class="ico play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 20 12 6.5 20.5Z"/></svg></span></span>
+              <span class="clip-name">Diagonal box · stepping</span>
+            </a>
+            <a class="media clip" data-type="video" data-id="15" data-tags="real reflex" href="static/videos/REAL-ROBOT/reflexive_evasion/reflexive_xy_ball.mp4" data-name="Ball across both axes">
+              <span class="shot"><img src="./static/images/posters/reflexive-xy-ball.webp" srcset="./static/images/posters/reflexive-xy-ball.webp 768w, ./static/images/posters/hd/reflexive-xy-ball.webp 1280w" sizes="(max-width: 650px) 93vw, (max-width: 1060px) 47vw, (max-width: 1810px) 23vw, 405px" width="768" height="432" decoding="async" loading="lazy" alt=""><span class="play-icon"><svg class="ico play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 20 12 6.5 20.5Z"/></svg></span></span>
+              <span class="clip-name">Ball across both axes</span>
+            </a>
+            <a class="media clip" data-type="video" data-id="13" data-tags="real reflex" href="static/videos/REAL-ROBOT/reflexive_evasion/reflexive_x_ball_2.mp4" data-name="Ball along the X axis">
+              <span class="shot"><img src="./static/images/posters/reflexive-x-ball-2.webp" srcset="./static/images/posters/reflexive-x-ball-2.webp 768w, ./static/images/posters/hd/reflexive-x-ball-2.webp 1280w" sizes="(max-width: 650px) 93vw, (max-width: 1060px) 47vw, (max-width: 1810px) 23vw, 405px" width="768" height="432" decoding="async" loading="lazy" alt=""><span class="play-icon"><svg class="ico play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 20 12 6.5 20.5Z"/></svg></span></span>
+              <span class="clip-name">Ball along the X axis</span>
+            </a>
+            <a class="media clip" data-type="video" data-id="14" data-tags="real reflex" href="static/videos/REAL-ROBOT/reflexive_evasion/reflexive_x_box.mp4" data-name="Box along the X axis">
+              <span class="shot"><img src="./static/images/posters/reflexive-x-box.webp" srcset="./static/images/posters/reflexive-x-box.webp 768w, ./static/images/posters/hd/reflexive-x-box.webp 1280w" sizes="(max-width: 650px) 93vw, (max-width: 1060px) 47vw, (max-width: 1810px) 23vw, 405px" width="768" height="432" decoding="async" loading="lazy" alt=""><span class="play-icon"><svg class="ico play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 20 12 6.5 20.5Z"/></svg></span></span>
+              <span class="clip-name">Box along the X axis</span>
+            </a>
+            <a class="media clip" data-type="video" data-id="16" data-tags="real reflex" href="static/videos/REAL-ROBOT/reflexive_evasion/reflexive_y_ball_3.mp4" data-name="Ball along the Y axis">
+              <span class="shot"><img src="./static/images/posters/reflexive-y-ball-3.webp" srcset="./static/images/posters/reflexive-y-ball-3.webp 768w, ./static/images/posters/hd/reflexive-y-ball-3.webp 1280w" sizes="(max-width: 650px) 93vw, (max-width: 1060px) 47vw, (max-width: 1810px) 23vw, 405px" width="768" height="432" decoding="async" loading="lazy" alt=""><span class="play-icon"><svg class="ico play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 20 12 6.5 20.5Z"/></svg></span></span>
+              <span class="clip-name">Ball along the Y axis</span>
+            </a>
+            <a class="media clip" data-type="video" data-id="17" data-tags="real reflex" href="static/videos/REAL-ROBOT/reflexive_evasion/reflexive_y_box.mp4" data-name="Box along the Y axis">
+              <span class="shot"><img src="./static/images/posters/reflexive-y-box.webp" srcset="./static/images/posters/reflexive-y-box.webp 768w, ./static/images/posters/hd/reflexive-y-box.webp 1280w" sizes="(max-width: 650px) 93vw, (max-width: 1060px) 47vw, (max-width: 1810px) 23vw, 405px" width="768" height="432" decoding="async" loading="lazy" alt=""><span class="play-icon"><svg class="ico play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 20 12 6.5 20.5Z"/></svg></span></span>
+              <span class="clip-name">Box along the Y axis</span>
+            </a>
           </div>
-        </div>
-      </div>
+        </section>
+      </section>
     </section>
 
-    <section id="real-robot-demonstration" class="page-section">
-      <div class="content-container">
-        <p class="section-kicker">Physical Platform</p>
-        <h2 class="title section-title">Real Robot Demonstration</h2>
-
-        <div class="pdf-grid is-single">
-          <article class="clean-pdf-card">
-            <h3 class="clean-pdf-title">Real Robot Demonstration</h3>
-            <div class="pdf-canvas-stack" data-pdf="static/pdfs/real_robot_demo.pdf" aria-label="Real Robot Demonstration PDF preview">
-              <div class="pdf-loading">Loading Real Robot Demonstration preview...</div>
-            </div>
-          </article>
-        </div>
-      </div>
+    <section class="wrap chapter citation" id="citation">
+      <div class="cite-head"><h2>BibTeX</h2><button type="button" class="btn primary" id="copy-citation" aria-controls="bibtex-code"><svg class="ico copy" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8zM5 16H3V3h12v2"/></svg> <span aria-live="polite">Copy BibTeX</span></button></div>
+      <p>IEEE Robotics and Automation Letters, 11(11), 13589–13596, November 2026. <a href="https://doi.org/10.1109/LRA.2026.3741790" target="_blank" rel="noopener">DOI 10.1109/LRA.2026.3741790 <svg class="ico ne" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p>
+      <pre><code id="bibtex-code">@article{zhao2026aware,
+  author  = {Zhao, Yongen and Xu, Zihao and Lu, Wenzhi and Chu, Zhen and Lyu, Kailin and Sun, Hao and Hao, Ce},
+  title   = {Unleashing the Agility of Wheeled-Legged Robots for High-Dynamic Reflexive Obstacle Evasion},
+  journal = {IEEE Robotics and Automation Letters},
+  year    = {2026},
+  volume  = {11},
+  number  = {11},
+  pages   = {13589--13596},
+  doi     = {10.1109/LRA.2026.3741790}
+}</code></pre>
     </section>
 
-    <section id="real-robot-demo" class="page-section is-soft">
-      <div class="wide-container">
-        <p class="section-kicker">Real Robot Videos</p>
-        <h2 class="title section-title">Real Robot Demo</h2>
-
-        <div class="demo-group">
-          <h3 class="subsection-heading">Mixed Mode</h3>
-
-          <div class="video-grid grid-2">
-            <figure class="video-card">
-              <div class="video-shell">
-                <video controls muted loop playsinline preload="metadata">
-                  <source src="static/videos/REAL-ROBOT/mixed_mode/mixed_box.mp4" type="video/mp4">
-                </video>
-              </div>
-              <figcaption class="video-caption">Mixed Mode — Box</figcaption>
-            </figure>
-
-            <figure class="video-card">
-              <div class="video-shell">
-                <video controls muted loop playsinline preload="metadata">
-                  <source src="static/videos/REAL-ROBOT/mixed_mode/mixed_foot.mp4" type="video/mp4">
-                </video>
-              </div>
-              <figcaption class="video-caption">Mixed Mode — Foot</figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <div class="demo-group">
-          <h3 class="subsection-heading">Navigation-Level Evasion</h3>
-
-          <div class="video-grid grid-3">
-            <figure class="video-card">
-              <div class="video-shell">
-                <video controls muted loop playsinline preload="metadata">
-                  <source src="static/videos/REAL-ROBOT/navigation-level_evasion/nav_xy_box.mp4" type="video/mp4">
-                </video>
-              </div>
-              <figcaption class="video-caption">Navigation-Level — XY Box</figcaption>
-            </figure>
-
-            <figure class="video-card">
-              <div class="video-shell">
-                <video controls muted loop playsinline preload="metadata">
-                  <source src="static/videos/REAL-ROBOT/navigation-level_evasion/navigation_x.mp4" type="video/mp4">
-                </video>
-              </div>
-              <figcaption class="video-caption">Navigation-Level — X Direction</figcaption>
-            </figure>
-
-            <figure class="video-card">
-              <div class="video-shell">
-                <video controls muted loop playsinline preload="metadata">
-                  <source src="static/videos/REAL-ROBOT/navigation-level_evasion/navigation_y.mp4" type="video/mp4">
-                </video>
-              </div>
-              <figcaption class="video-caption">Navigation-Level — Y Direction</figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <div class="demo-group">
-          <h3 class="subsection-heading">Reflexive Evasion</h3>
-
-          <div class="video-grid grid-2">
-            <figure class="video-card">
-              <div class="video-shell">
-                <video controls muted loop playsinline preload="metadata">
-                  <source src="static/videos/REAL-ROBOT/reflexive_evasion/reflexive_diagonal_ball_stepping.mp4" type="video/mp4">
-                </video>
-              </div>
-              <figcaption class="video-caption">Diagonal Ball — Stepping</figcaption>
-            </figure>
-
-            <figure class="video-card">
-              <div class="video-shell">
-                <video controls muted loop playsinline preload="metadata">
-                  <source src="static/videos/REAL-ROBOT/reflexive_evasion/reflexive_diagonal_box_hybrid.mp4" type="video/mp4">
-                </video>
-              </div>
-              <figcaption class="video-caption">Diagonal Box — Hybrid</figcaption>
-            </figure>
-
-            <figure class="video-card">
-              <div class="video-shell">
-                <video controls muted loop playsinline preload="metadata">
-                  <source src="static/videos/REAL-ROBOT/reflexive_evasion/reflexive_diagonal_box_stepping.mp4" type="video/mp4">
-                </video>
-              </div>
-              <figcaption class="video-caption">Diagonal Box — Stepping</figcaption>
-            </figure>
-
-            <figure class="video-card">
-              <div class="video-shell">
-                <video controls muted loop playsinline preload="metadata">
-                  <source src="static/videos/REAL-ROBOT/reflexive_evasion/reflexive_x_ball_2.mp4" type="video/mp4">
-                </video>
-              </div>
-              <figcaption class="video-caption">X Direction — Ball</figcaption>
-            </figure>
-
-            <figure class="video-card">
-              <div class="video-shell">
-                <video controls muted loop playsinline preload="metadata">
-                  <source src="static/videos/REAL-ROBOT/reflexive_evasion/reflexive_x_box.mp4" type="video/mp4">
-                </video>
-              </div>
-              <figcaption class="video-caption">X Direction — Box</figcaption>
-            </figure>
-
-            <figure class="video-card">
-              <div class="video-shell">
-                <video controls muted loop playsinline preload="metadata">
-                  <source src="static/videos/REAL-ROBOT/reflexive_evasion/reflexive_xy_ball.mp4" type="video/mp4">
-                </video>
-              </div>
-              <figcaption class="video-caption">XY Direction — Ball</figcaption>
-            </figure>
-
-            <figure class="video-card">
-              <div class="video-shell">
-                <video controls muted loop playsinline preload="metadata">
-                  <source src="static/videos/REAL-ROBOT/reflexive_evasion/reflexive_y_ball_3.mp4" type="video/mp4">
-                </video>
-              </div>
-              <figcaption class="video-caption">Y Direction — Ball</figcaption>
-            </figure>
-
-            <figure class="video-card">
-              <div class="video-shell">
-                <video controls muted loop playsinline preload="metadata">
-                  <source src="static/videos/REAL-ROBOT/reflexive_evasion/reflexive_y_box.mp4" type="video/mp4">
-                </video>
-              </div>
-              <figcaption class="video-caption">Y Direction — Box</figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
-
-  <footer class="site-footer">
-    <p>AWARE project page. Built with the Academic Project Page template structure.</p>
+  <footer class="wrap foot">
+    <div class="signature">
+      <a class="brand" href="#top" aria-label="AWARE home"><img src="./static/editions/aware-sidestep.svg" alt="AWARE" width="116" height="31"></a>
+      <span>Corresponding author &nbsp;·&nbsp; Ce Hao</span>
+    </div>
+    <address id="contact" tabindex="-1">
+      <strong>Contact us</strong>
+      <a href="mailto:john_z@tju.edu.cn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>john_z@tju.edu.cn</a>
+    </address>
+    <a href="#top">Back to top <svg class="ico up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3M5 10l7-7 7 7"/></svg></a>
   </footer>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script>
-    (function () {
-      const previewContainers = Array.from(document.querySelectorAll(".pdf-canvas-stack[data-pdf]"));
-      if (!previewContainers.length) return;
-
-      if (!window.pdfjsLib) {
-        previewContainers.forEach((container) => {
-          container.innerHTML = '<div class="pdf-error">PDF preview could not be loaded.</div>';
-        });
-        return;
-      }
-
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-
-      async function renderPdfPreview(container) {
-        const pdfPath = container.dataset.pdf;
-        try {
-          const pdf = await window.pdfjsLib.getDocument(pdfPath).promise;
-          const fragment = document.createDocumentFragment();
-          const availableWidth = Math.max(container.clientWidth, 280);
-          const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-
-          for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
-            const page = await pdf.getPage(pageNumber);
-            const naturalViewport = page.getViewport({ scale: 1 });
-            const cssScale = availableWidth / naturalViewport.width;
-            const renderViewport = page.getViewport({ scale: cssScale * pixelRatio });
-
-            const canvas = document.createElement("canvas");
-            canvas.className = "pdf-page-canvas";
-            canvas.width = Math.floor(renderViewport.width);
-            canvas.height = Math.floor(renderViewport.height);
-            canvas.style.width = `${Math.floor(naturalViewport.width * cssScale)}px`;
-            canvas.style.height = `${Math.floor(naturalViewport.height * cssScale)}px`;
-            canvas.setAttribute("role", "img");
-            canvas.setAttribute("aria-label", `PDF page ${pageNumber} of ${pdf.numPages}`);
-
-            const context = canvas.getContext("2d", { alpha: false });
-            await page.render({ canvasContext: context, viewport: renderViewport }).promise;
-            fragment.appendChild(canvas);
-          }
-
-          container.replaceChildren(fragment);
-        } catch (error) {
-          console.error(`Unable to render ${pdfPath}`, error);
-          container.innerHTML = '<div class="pdf-error">PDF preview could not be loaded. Check that the PDF path and filename are correct.</div>';
-        }
-      }
-
-      previewContainers.forEach((container) => renderPdfPreview(container));
-    })();
-  </script>
-
-  <script>
-    (function () {
-      const videos = Array.from(document.querySelectorAll("video"));
-
-      // Play muted videos only while they are visible. This avoids loading and playing all videos at once.
-      if ("IntersectionObserver" in window) {
-        const videoObserver = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            const video = entry.target;
-            const isCruiseEvadeVideo = Boolean(video.closest(".cruise-evade-video-grid"));
-            if (entry.isIntersecting && (entry.intersectionRatio >= 0.55 || isCruiseEvadeVideo)) {
-              const playPromise = video.play();
-              if (playPromise && typeof playPromise.catch === "function") {
-                playPromise.catch(() => {
-                  // Browser autoplay policies may require the user to press play.
-                });
-              }
-            } else {
-              video.pause();
-            }
-          });
-        }, { threshold: [0.15, 0.55, 0.85] });
-
-        videos.forEach((video) => videoObserver.observe(video));
-      }
-
-      const scrollTopButton = document.getElementById("scrollTop");
-      window.addEventListener("scroll", () => {
-        scrollTopButton.classList.toggle("is-visible", window.scrollY > 700);
-      }, { passive: true });
-
-      scrollTopButton.addEventListener("click", () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-    })();
-  </script>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"df358ff767b04bcd8e3e7d3b1f6f5c6e","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"df358ff767b04bcd8e3e7d3b1f6f5c6e","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"df358ff767b04bcd8e3e7d3b1f6f5c6e","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"df358ff767b04bcd8e3e7d3b1f6f5c6e","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"df358ff767b04bcd8e3e7d3b1f6f5c6e","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"df358ff767b04bcd8e3e7d3b1f6f5c6e","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"df358ff767b04bcd8e3e7d3b1f6f5c6e","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+  <div id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-name" hidden>
+    <div class="viewer-box">
+      <div class="viewer-head"><strong id="viewer-name" aria-live="polite"></strong><button type="button" class="round" data-action="close" aria-label="Close viewer" title="Close viewer"><svg class="ico close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+      <div class="viewer-screen"></div>
+      <div class="viewer-tools">
+        <button type="button" class="round" data-action="previous" aria-label="Previous item" title="Previous item"><svg class="ico prev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><span id="view-count" class="mono"></span><button type="button" class="round" data-action="next" aria-label="Next item" title="Next item"><svg class="ico next" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        <button type="button" class="small-btn" id="zoom">Zoom in</button>
+        <button type="button" class="small-btn" id="slow">1×</button>
+        <a id="original" class="small-btn" target="_blank" rel="noopener">Open <svg class="ico ne" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
